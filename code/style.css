@@ -1,0 +1,1247 @@
+body{
+
+    background-color: #FFF6E9;
+    font-family: Palatino, URW Palladio L, serif;
+    text-align: center;
+    color: #1D294D;
+}
+
+.jar{
+    width: 250px;
+     min-height: 300px;
+
+    background-color: #F9E1E1;
+
+    border: 1px solid rgba(29, 41, 77, 0.15);
+    border-radius: 35px 35px 45px 45px;    padding: 20px;
+    
+     padding: 20px;
+    box-sizing: border-box;
+
+     box-shadow: 0 8px 20px rgba(113, 60, 80, 0.15);
+    
+    margin: 20px;
+
+    position: relative;
+.jar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+    
+    
+}
+
+.jar::before {
+    content: "";
+
+    position: absolute;
+    top: -15px;
+    left: 15%;
+
+    width: 70%;
+    height: 22px;
+
+    background-color: #1D294D;
+
+    border-radius: 8px 8px 4px 4px;
+   border: none;
+}
+
+.jars {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+}
+
+.jar {
+    width: 250px;
+    box-sizing: border-box;
+}
+
+.notes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+
+    
+}
+
+.note {
+    width: 45px;
+    height: 35px;
+    background-color: #FBF7EF;
+    border: 1px solid #E2CDC7;
+    border-radius: 6px;
+    transform: rotate(-8deg);
+    box-shadow: 2px 3px 5px rgba(0,0,0,0.1);
+}
+
+.jar h2 {
+    background-color: #294060;
+    color: #FFF6E9;
+
+    padding: 12px;
+    border-radius: 20px;
+
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.bow {
+    color: #713C50;
+    font-size: 35px;
+    margin-bottom: 5px;
+}
+
+.jar:nth-child(2) {
+    background-color: #F9E1E1;
+}
+
+.jar {
+    backdrop-filter: blur(3px);
+}
+
+
+
+.bow {
+    position: absolute;
+    width: 180px;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.notes {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 25px auto 15px;
+}
+
+.note {
+    position: relative;
+    width: 85%;
+    min-height: 55px;
+    padding: 15px;
+    box-sizing: border-box;
+    background: #FFF6E9;
+    color: #1D294D;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    box-shadow: 2px 4px 8px rgba(29, 41, 77, 0.12);
+    border-radius: 3px;
+    transform: rotate(-2deg);
+}
+
+.note:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.note::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-top: 15px solid #EFCBD4;
+    border-left: 15px solid transparent;
+}
+
+
+.notes {
+    position: relative;
+    min-height: 90px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+
+/* Folded paper */
+.folded-note {
+    position: relative;
+    width: 65px;
+    height: 35px;
+    background: #FFF6E9;
+    border: 1px solid #E8D8C8;
+    border-radius: 3px;
+    box-shadow: 2px 4px 8px rgba(29, 41, 77, 0.12);
+    transform: rotate(-6deg);
+}
+
+/* Folded flap */
+.folded-note::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #EFCBD4;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    backface-visibility: hidden;
+}
+
+/* Open paper */
+.folded-note.opened {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 5;
+
+    width: 85%;
+    height: 130px;
+    padding: 20px 12px;
+    box-sizing: border-box;
+
+    background: #FFF6E9;
+    border: 1px solid #E8D8C8;
+    border-radius: 3px;
+    box-shadow: 0 5px 15px rgba(29, 41, 77, 0.12);
+
+    color: #1D294D;
+    font-family: Palatino, serif;
+    font-size: 13px;
+    line-height: 1.5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    transform-origin: center;
+    animation: unfoldPaper 0.8s ease forwards;
+}
+
+.folded-note.opened::before {
+    animation: openFlap 0.5s ease forwards;
+}
+
+@keyframes unfoldPaper {
+    from {
+        transform: translate(-50%, -50%) scaleY(0.15);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scaleY(1);
+        opacity: 1;
+    }
+}
+
+@keyframes openFlap {
+    from {
+        transform: rotateX(0deg);
+    }
+
+    to {
+        transform: rotateX(-180deg);
+    }
+}
+
+
+.kiss-emote {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 10px;
+    animation: kiss-pop 0.5s ease;
+}
+
+@keyframes kiss-pop {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.jars {
+    position: relative;
+}
+
+.kiss-animation {
+    position: absolute;
+    width: 500px;
+    height: auto;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.kiss-animation.show {
+    visibility: visible;
+    animation: kissFade 1.8s ease forwards;
+}
+
+@keyframes kissFade {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    30% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+    60% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+        visibility: hidden;
+    }
+}
+
+.pick-button {
+    background-color: #1D294D;
+    color: #FFF6E9;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.pick-button:hover:not(:disabled) {
+    background-color: #EFCBD4;
+    color: #1D294D;
+    transform: translateY(-2px);
+}
+
+.pick-button:disabled {
+    background-color: #EFCBD4;
+    color: #1D294D;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+    .jars {
+        flex-direction: column;
+        align-items: center;
+        gap: 35px;
+    }
+
+    .jar {
+        width: 85%;
+        max-width: 320px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    body {
+        padding: 15px;
+    }
+}
+
+.jar {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.jar:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(29, 41, 77, 0.15);
+}
+.countdown {
+    text-align: center;
+    margin: 30px auto;
+    color: #1D294D;
+}
+
+.countdown h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.countdown-timer div {
+    background: #1D294D;
+    color: #FFF6E9;
+    padding: 12px;
+    border-radius: 10px;
+    min-width: 65px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.countdown-timer span {
+    font-size: 25px;
+}
+
+.countdown-timer small {
+    color: #EFCBD4;
+    font-size: 11px;
+}
+
+.countdown p {
+    font-size: 13px;
+}
+
+.notes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 190px;
+    min-height: 90px;
+    margin: 20px auto;
+}
+
+.folded-note:nth-child(1) {
+    transform: rotate(-12deg);
+}
+
+.folded-note:nth-child(2) {
+    transform: rotate(8deg);
+}
+
+.folded-note:nth-child(3) {
+    transform: rotate(-4deg);
+}
+
+.notes {
+    position: relative;
+    width: 190px;
+    height: 130px;
+    margin: 20px auto;
+    overflow: hidden;
+}
+
+.folded-note {
+    position: absolute;
+    width: 65px;
+    height: 35px;
+    background: #FFF6E9;
+    border: 1px solid #E8D8C8;
+    border-radius: 3px;
+    box-shadow: 2px 3px 5px rgba(29, 41, 77, 0.12);
+}
+
+
+/* Paper appearance */
+.folded-note {
+    position: absolute;
+    width: 65px;
+    height: 35px;
+}
+
+/* Six visible papers */
+.folded-note:nth-child(1) {
+    top: 15px;
+    left: 12px;
+    transform: rotate(-10deg);
+}
+
+.folded-note:nth-child(2) {
+    top: 10px;
+    left: 95px;
+    transform: rotate(8deg);
+}
+
+.folded-note:nth-child(3) {
+    top: 45px;
+    left: 48px;
+    transform: rotate(4deg);
+}
+
+.folded-note:nth-child(4) {
+    top: 48px;
+    left: 115px;
+    transform: rotate(-8deg);
+}
+
+.folded-note:nth-child(5) {
+    top: 83px;
+    left: 15px;
+    transform: rotate(7deg);
+}
+
+.folded-note:nth-child(6) {
+    top: 88px;
+    left: 85px;
+    transform: rotate(-5deg);
+}
+
+/* Keep the rest hidden until picked */
+.folded-note:nth-child(n+7):not(.opened) {
+    display: none;
+}
+
+.folded-note:nth-child(n+7).opened {
+    display: flex;
+}
+
+.notes {
+    overflow: visible !important;
+}
+
+.folded-note.opened {
+    height: 130px;
+    min-height: 130px;
+}
+
+.collection {
+    width: 90%;
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 25px;
+    box-sizing: border-box;
+
+    background: #F9E1E1;
+    border: 1px solid rgba(29, 41, 77, 0.15);
+    border-radius: 25px;
+
+    box-shadow: 0 8px 20px rgba(29, 41, 77, 0.10);
+}
+
+.collection h2 {
+    color: #1D294D;
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+.collection > p {
+    font-size: 14px;
+}
+
+#saved-notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 8px;
+    align-content: start;
+}
+
+.collection-entry {
+    background: #FFF6E9;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(29, 41, 77, 0.08);
+}
+
+.collection-note-button {
+    width: 100%;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    color: #1D294D;
+    font-family: Palatino, serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.collection-message {
+    padding: 12px;
+    margin: 8px 0 0;
+    background: white;
+    border-radius: 8px;
+    color: #1D294D;
+    font-family: Palatino, serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.collection-note-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    padding: 12px;
+
+    background: #FFF6E9;
+    border: 1px solid #E8D8C8;
+    border-radius: 10px;
+
+    color: #1D294D;
+    font-family: Palatino, serif;
+    font-size: 14px;
+
+    box-shadow: 0 3px 8px rgba(29, 41, 77, 0.08);
+    transition: 0.25s ease;
+}
+
+/* Little pink envelope flap */
+.collection-note-button::before {
+    content: "";
+    width: 100%;
+    height: 22px;
+    background: #EFCBD4;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.collection-note-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(29, 41, 77, 0.12);
+}
+
+/* Keepsake box details */
+.collection {
+    position: relative;
+    border: 2px double #D9B5C1;
+    border-radius: 24px;
+    padding-top: 30px;
+}
+
+/* Collection heading */
+.collection h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+/* Delicate divider */
+.collection h2::after {
+    content: "♡";
+    display: block;
+    color: #D9AAB9;
+    font-size: 19px;
+    margin-top: 10px;
+}
+
+/* Collection counter */
+#collection-count {
+    color: #1D294D;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    margin: 15px 0;
+}
+
+.collection-message {
+    background: #FFF6E9;
+    border: 1px solid #E8D8C8;
+    border-radius: 8px;
+    padding: 18px 14px;
+    margin-top: 10px;
+
+    color: #1D294D;
+    font-family: Palatino, serif;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+
+    box-shadow: inset 0 0 8px rgba(29, 41, 77, 0.04);
+}
+
+/* Main birthday heading */
+h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    color: #1D294D;
+    letter-spacing: 1px;
+    margin-top: 45px;
+    margin-bottom: 12px;
+}
+
+/* Introductory message */
+body > p {
+    max-width: 500px;
+    margin: 0 auto 25px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Give the countdown some breathing room */
+.countdown {
+    margin-bottom: 40px;
+}
+
+/* Space between the jars and collection */
+.collection {
+    margin-top: 55px;
+    margin-bottom: 45px;
+}
+
+@media (max-width: 650px) {
+
+    .countdown-timer {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+        max-width: 260px;
+        margin: 0 auto;
+    }
+
+    .countdown-timer div {
+        min-width: 0;
+        padding: 10px 5px;
+    }
+
+    .countdown-timer span {
+        font-size: 22px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+}
+
+/* Gentle button press effect */
+.pick-button:active {
+    transform: scale(0.96);
+}
+
+.collection-note-button:active {
+    transform: scale(0.97);
+}
+
+.page-footer {
+    margin: 35px auto 25px;
+    color: #1D294D;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.page-footer::before {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 1px;
+    background: #D9B5C1;
+    margin: 0 auto 14px;
+}
+
+/* Heart collecting game */
+
+.heart-game {
+    width: 85%;
+    max-width: 500px;
+    margin: -5px auto 35px;
+    padding: 25px;
+    box-sizing: border-box;
+    text-align: center;
+    color: #FFF6E9;
+}
+
+.heart-game h2 {
+    color: #D58FA5;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.heart-game p {
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+#heart-score {
+    color: #EFCBD4;
+    font-weight: bold;
+}
+
+#heart-area {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    margin-top: 20px;
+
+    background-color: #1D294D;
+    border: 3px dashed #EFCBD4;
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 0 0 5px rgba(239, 203, 212, 0.12),
+        0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.game-heart {
+    position: absolute;
+    background: none;
+    border: none;
+    color: #EFCBD4;
+    font-size: 35px;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.game-heart:hover {
+    transform: translate(-50%, -50%) scale(1.3);
+}
+
+.game-heart {
+    animation: floatHeart 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes floatHeart {
+    from {
+        transform: translate(-50%, -50%) translateY(0);
+    }
+
+    to {
+        transform: translate(-50%, -50%) translateY(-8px);
+    }
+}
+
+
+.heart-surprise {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #FFF6E9;
+    text-align: center;
+    animation: surpriseAppear 0.8s ease;
+}
+
+.heart-surprise h2 {
+    color: #EFCBD4;
+}
+
+@keyframes surpriseAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.heart-surprise {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #FFF6E9;
+    text-align: center;
+    animation: surpriseAppear 0.8s ease;
+}
+
+.heart-surprise h2 {
+    color: #EFCBD4;
+    text-shadow: 0 0 12px rgba(239, 203, 212, 0.6);
+}
+
+@keyframes surpriseAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* BIRTHDAY ENVELOPE */
+
+.birthday-opening {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.envelope-container {
+    pointer-events: auto;
+}
+
+.envelope-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: #EFCBD4;
+    border-radius: 4px;
+    box-shadow: 0 12px 30px rgba(29, 41, 77, 0.15);
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background-color: #EFCBD4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    color: #1D294D;
+    font-family: Palatino, serif;
+    font-size: 20px;
+    z-index: 3;
+    clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #F5D9DF;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    z-index: 4;
+}
+
+.envelope-letter {
+    position: absolute;
+    width: 85%;
+    height: 85%;
+    background-color: #FFF6E9;
+    left: 7.5%;
+    top: 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #1D294D;
+    z-index: 2;
+}
+
+.envelope-flap {
+    transform-origin: top;
+    transition: transform 0.8s ease;
+}
+
+.envelope-letter {
+    transition: transform 1s ease;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+
+.envelope.open .envelope-letter {
+    transform: translateY(-150px);
+}
+
+.letter-content {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: Palatino, serif;
+}
+
+.letter-content h2 {
+    color: #1D294D;
+    font-size: 19px;
+}
+
+.letter-content p {
+    color: #1D294D;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.close-letter {
+    background-color: #1D294D;
+    color: #FFF6E9;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.birthday-opening.minimized {
+    inset: auto 25px 25px auto;
+    width: 90px;
+    height: 65px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    transition: all 0.8s ease;
+}
+
+.birthday-opening.minimized .envelope {
+    transform: scale(0.3);
+    transform-origin: bottom right;
+    transition: transform 0.8s ease;
+}
+
+/* HIDE BIRTHDAY CONTENT UNTIL THE BIRTHDAY */
+
+.birthday-content {
+    display: none;
+}
+
+/* HIDE THE ENVELOPE UNTIL THE BIRTHDAY */
+
+.birthday-opening {
+    display: none;
+}
+
+.birthday-content.revealed {
+    display: block;
+    animation: birthdayReveal 1.2s ease forwards;
+}
+
+@keyframes birthdayReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cooldown-timer {
+    color: #1D294D;
+    font-family: Palatino, serif;
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 18px;
+    letter-spacing: 0.5px;
+    opacity: 0.85;
+}
+
+
+.corner-top-right {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 28vw;
+    max-width: 380px;
+    height: auto;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.corner-bottom-left {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 30vw;
+    max-width: 420px;
+    height: auto;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.tic-tac-toe {
+    width: 340px;
+    margin: 35px auto;
+    padding: 25px;
+    background: #FFF6E9;
+    border: 1px solid rgba(29, 41, 77, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(29, 41, 77, 0.08);
+    text-align: center;
+}
+
+.tic-tac-toe h2 {
+    color: #1D294D;
+    font-family: Palatino, serif;
+    font-weight: normal;
+}
+
+.tic-tac-toe p {
+    color: #1D294D;
+}
+
+.game-options {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.game-options button,
+#restart-game {
+    background: #1D294D;
+    color: #FFF6E9;
+    border: 1px solid #1D294D;
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-family: Palatino, serif;
+    cursor: pointer;
+}
+
+.game-options button:hover,
+#restart-game:hover {
+    background: #EFCBD4;
+    color: #1D294D;
+}
+
+#tic-tac-toe-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    width: 240px;
+    margin: 20px auto;
+}
+
+#tic-tac-toe-board button {
+    aspect-ratio: 1;
+    background: #F9E1E1;
+    border: 1px solid rgba(29, 41, 77, 0.2);
+    border-radius: 5px;
+    color: #1D294D;
+    font-family: Palatino, serif;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+/* TIC TAC TOE ANIMATION */
+
+@keyframes markAppear {
+    0% {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+#tic-tac-toe-board button:not(:empty) {
+    animation: markAppear 0.3s ease;
+}
+
+
+.password-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: #1D294D;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.password-box {
+    background: #FFF6E9;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 400px;
+    border: 2px solid #EFCBD4;
+    border-radius: 12px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.password-box h1 {
+    color: #1D294D;
+    font-family: Palatino, serif;
+    font-weight: normal;
+}
+
+.password-box p {
+    color: #1D294D;
+}
+
+#anniversary-password {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin: 20px 0;
+    border: 1px solid #D58FA5;
+    background: white;
+    font-family: Palatino, serif;
+}
+
+#password-button {
+    background: #1D294D;
+    color: #FFF6E9;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: Palatino, serif;
+}
+
+.password-screen {
+    transition: opacity 1.2s ease, transform 1.2s ease;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.password-screen.opening {
+    opacity: 0;
+    transform: scale(1.2);
+    pointer-events: none;
+}
+
+.password-box {
+    transition: transform 1.2s ease;
+}
+
+.password-screen.opening .password-box {
+    transform: scale(0.65);
+}
