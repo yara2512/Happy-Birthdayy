@@ -1289,3 +1289,51 @@ body > p {
     width: 450px !important;
     height: 300px !important;
 }
+
+
+
+/* BIG OPEN LETTER */
+.envelope.open .envelope-letter {
+    position: absolute !important;
+    width: min(90vw, 850px) !important;
+    height: 80vh !important;
+    max-height: 800px;
+    left: 50% !important;
+    top: 50% !important;
+    z-index: 10 !important;
+    background-color: #FFF6E9;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    transform: translate(-50%, -50%) !important;
+}
+
+/* LETTER TEXT AREA */
+.envelope.open .letter-content {
+    width: 100%;
+    height: 100%;
+    padding: 45px 55px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    overflow-y: auto;
+    text-align: center;
+}
+
+/* LETTER PARAGRAPHS */
+.envelope.open .letter-content p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 10px 0;
+    width: 100%;
+}
+
+/* LETTER HEADING */
+.envelope.open .letter-content h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
