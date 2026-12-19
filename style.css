@@ -1337,3 +1337,64 @@ body > p {
     font-size: 25px;
     margin-bottom: 20px;
 }
+
+
+
+/* BIG BIRTHDAY LETTER */
+.envelope.open .envelope-letter {
+    position: absolute !important;
+    width: min(90vw, 850px) !important;
+    height: 80vh !important;
+    max-height: 850px;
+    left: 50% !important;
+    top: 50% !important;
+
+    background-color: #FFF6E9;
+    z-index: 10 !important;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    transform: translate(-50%, -50%) !important;
+}
+
+/* LETTER CONTENT */
+.envelope.open .letter-content {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 40px 55px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    overflow-y: auto;
+    text-align: center;
+    font-family: Palatino, serif;
+}
+
+/* THE ACTUAL LETTER TEXT */
+.envelope.open .letter-content p {
+    width: 100% !important;
+    box-sizing: border-box;
+    color: #1D294D;
+    font-size: 16px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+    margin: 10px 0;
+}
+
+/* HEADING */
+.envelope.open .letter-content h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+/* CLOSE BUTTON */
+.envelope.open .close-letter {
+    flex-shrink: 0;
+    margin-top: 20px;
+}
