@@ -1284,3 +1284,8 @@ body > p {
     flex-shrink: 0;
     margin-top: 15px;
 }
+
+.envelope {
+    width: 450px !important;
+    height: 300px !important;
+}
