@@ -1245,3 +1245,21 @@ body > p {
 .password-screen.opening .password-box {
     transform: scale(0.65);
 }
+
+#reset-heart-game {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #EFCBD4;
+    color: #1D294D;
+    border: 1px solid #EFCBD4;
+    border-radius: 25px;
+    font-family: Palatino, serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#reset-heart-game:hover {
+    background-color: #FFF6E9;
+    transform: scale(1.05);
+}
