@@ -942,16 +942,18 @@ body > p {
 
 .envelope-letter {
     position: absolute;
-    width: 85%;
-    height: 85%;
+    width: 90%;
+    height: 90%;
     background-color: #FFF6E9;
-    left: 7.5%;
+    left: 5%;
     top: 5%;
     display: flex;
     justify-content: center;
     align-items: center;
     color: #1D294D;
     z-index: 2;
+    overflow: hidden;
+    box-sizing: border-box;
 }
 
 .envelope-flap {
@@ -970,20 +972,21 @@ body > p {
 
 
 .envelope.open .envelope-letter {
-    transform: translateY(-150px);
+    transform: translateY(-150px) scale(2.2);
 }
 
 .letter-content {
     width: 100%;
     height: 100%;
-    padding: 20px;
+    padding: 30px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     text-align: center;
     font-family: Palatino, serif;
+    overflow-y: auto;
 }
 
 .letter-content h2 {
@@ -1262,4 +1265,22 @@ body > p {
 #reset-heart-game:hover {
     background-color: #FFF6E9;
     transform: scale(1.05);
+}
+
+.letter-content p {
+    color: #1D294D;
+    line-height: 1.6;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.letter-content h2 {
+    color: #1D294D;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.close-letter {
+    flex-shrink: 0;
+    margin-top: 15px;
 }
