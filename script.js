@@ -385,8 +385,10 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 
+
 const heartArea = document.getElementById("heart-area");
 const heartScore = document.getElementById("heart-score");
+const resetHeartGame = document.getElementById("reset-heart-game");
 
 let score = 0;
 
@@ -411,6 +413,8 @@ function createHeart() {
                     <p>If only I could give you all these hearts in person ♡</p>
                 </div>
             `;
+
+            resetHeartGame.style.display = "inline-block";
         } else {
             createHeart();
         }
@@ -419,7 +423,18 @@ function createHeart() {
     heartArea.appendChild(heart);
 }
 
+resetHeartGame.addEventListener("click", () => {
+    score = 0;
+    heartScore.textContent = "Hearts collected: 0";
+
+    heartArea.innerHTML = "";
+    resetHeartGame.style.display = "none";
+
+    createHeart();
+});
+
 createHeart();
+
 
 // ENVELOPE OPENING
 
