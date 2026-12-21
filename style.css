@@ -1778,7 +1778,7 @@ button:disabled {
 
 /* ENVELOPE ADDRESS */
 .envelope::after {
-    content: "To my favourite person";
+    content: "To my Husband";
     position: absolute;
     top: 28%;
     left: 50%;
