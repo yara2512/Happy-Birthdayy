@@ -1291,7 +1291,6 @@ body > p {
 }
 
 
-
 /* BIG OPEN LETTER */
 .envelope.open .envelope-letter {
     position: absolute !important;
@@ -1337,7 +1336,6 @@ body > p {
     font-size: 25px;
     margin-bottom: 20px;
 }
-
 
 
 /* BIG BIRTHDAY LETTER */
@@ -1397,4 +1395,400 @@ body > p {
 .envelope.open .close-letter {
     flex-shrink: 0;
     margin-top: 20px;
+}
+
+.games-room {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 50px 20px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.birthday-content {
+    display: block;
+}
+
+
+/* PRETTY VINTAGE BUTTONS */
+
+button {
+    font-family: Palatino, URW Palladio L, serif;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    color: #1D294D;
+    background-color: #EFCBD4;
+    border: 1px solid rgba(29, 41, 77, 0.35);
+    border-radius: 25px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+
+button:hover {
+    background-color: #1D294D;
+    color: #FFF6E9;
+    border-color: #1D294D;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(29, 41, 77, 0.15);
+}
+
+/* CLICK EFFECT */
+
+button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* DISABLED BUTTONS */
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* GAMES ROOM GRID */
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 0 15px;
+}
+
+.game-card {
+    min-height: 190px;
+    background: #F9E1E1;
+    border: 1px solid rgba(29, 41, 77, 0.25);
+    border-radius: 18px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.game-card h2 {
+    margin: 5px 0;
+}
+
+.game-card p {
+    margin: 0;
+}
+
+.game-number {
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity: 0.7;
+}
+
+.game-play {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.game-screen {
+    display: none;
+    max-width: 700px;
+    margin: 35px auto;
+    padding: 25px;
+}
+
+@media (max-width: 500px) {
+    .games-grid {
+        gap: 12px;
+    }
+
+    .game-card {
+        min-height: 170px;
+        padding: 15px 8px;
+    }
+}
+
+/* MEMORY MATCH */
+
+#memory-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 420px;
+    margin: 30px auto;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    border: 1px solid rgba(29, 41, 77, 0.25);
+    border-radius: 14px;
+    background: #F9E1E1;
+    color: #1D294D;
+    font-family: inherit;
+    font-size: 30px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.memory-card:hover {
+    transform: translateY(-3px);
+}
+
+.memory-card.matched {
+    background: #E8DCCB;
+    opacity: 0.7;
+    cursor: default;
+}
+
+#memory-message {
+    margin: 20px;
+    font-size: 18px;
+}
+
+
+/* REAL JIGSAW PUZZLE */
+
+#puzzle-game-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+#puzzle-preview img {
+    width: 150px;
+    border-radius: 12px;
+    border: 2px solid #EFCBD4;
+    margin-bottom: 20px;
+}
+
+#puzzle-board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 2 / 1;
+    margin: 25px auto;
+    background: #EFCBD4;
+    border: 2px solid #1D294D;
+}
+
+.puzzle-slot {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1;
+    border: 1px dashed rgba(29, 41, 77, 0.25);
+    overflow: visible;
+}
+
+#puzzle-pieces {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background: rgba(239, 203, 212, 0.2);
+    border-radius: 15px;
+}
+
+.puzzle-piece-holder {
+    width: 100%;
+    aspect-ratio: 1;
+    position: relative;
+    cursor: grab;
+    overflow: visible;
+    touch-action: none;
+    filter: drop-shadow(1px 2px 2px rgba(29, 41, 77, 0.15));
+}
+
+.puzzle-piece-holder svg {
+    position: absolute;
+    width: 136%;
+    height: 136%;
+    left: -18%;
+    top: -18%;
+    overflow: visible;
+}
+
+.puzzle-piece-holder:active {
+    cursor: grabbing;
+}
+
+.puzzle-slot .puzzle-piece-holder {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    z-index: 2;
+}
+
+.puzzle-slot .puzzle-piece-holder svg {
+    width: 136%;
+    height: 136%;
+    left: -18%;
+    top: -18%;
+}
+
+.puzzle-piece-holder.placed {
+    cursor: default;
+    filter: none;
+}
+
+#puzzle-message {
+    margin: 25px;
+    font-size: 18px;
+}
+
+@media (max-width: 600px) {
+    #puzzle-pieces {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        padding: 10px;
+    }
+}
+
+
+/* FREE MOVEMENT ON THE PUZZLE BOARD */
+
+#puzzle-board {
+    position: relative;
+    overflow: visible;
+}
+
+#puzzle-board .puzzle-piece-holder {
+    position: absolute;
+    width: 10%;
+    height: 20%;
+    margin: 0;
+    z-index: 5;
+}
+
+#puzzle-board .puzzle-piece-holder svg {
+    width: 136%;
+    height: 136%;
+    left: -18%;
+    top: -18%;
+}
+
+#puzzle-board .puzzle-piece-holder.placed {
+    z-index: 2;
+    cursor: default;
+}
+
+
+/* KEEP PUZZLE PIECES CLOSE TO THE BOARD */
+
+#puzzle-pieces {
+    margin-top: 15px;
+    padding: 12px;
+    gap: 10px;
+}
+
+#puzzle-game-container {
+    padding-bottom: 10px;
+}
+
+#puzzle-board {
+    margin-bottom: 10px;
+}
+
+
+/* DELICATE VINTAGE LACE AROUND THE ENVELOPE */
+
+.envelope {
+    isolation: isolate;
+}
+
+/* Outer lace trim */
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: -16px;
+    border: 10px dotted #FFF6E9;
+    border-radius: 12px;
+    outline: 1px solid #D9B5C1;
+    outline-offset: 4px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Fine decorative inner border */
+.envelope::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px dashed rgba(29, 41, 77, 0.3);
+    border-radius: 3px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* VINTAGE WAX SEAL */
+.envelope-flap {
+    overflow: visible;
+}
+
+.envelope-flap::after {
+    content: "♡";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    background: #1D294D;
+    color: #FFF6E9;
+    border: 3px solid #EFCBD4;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+    box-shadow: 0 5px 12px rgba(29, 41, 77, 0.3);
+    z-index: 6;
+}
+
+/* WAX SEAL */
+.envelope::before {
+    content: "♡";
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    width: 75px;
+    height: 75px;
+    background: #1D294D;
+    color: #FFF6E9;
+    border: 4px solid #EFCBD4;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px;
+    z-index: 6;
+    pointer-events: none;
+}
+
+/* ENVELOPE ADDRESS */
+.envelope::after {
+    content: "To my favourite person";
+    position: absolute;
+    top: 28%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    font-family: "Palatino Linotype", Palatino, serif;
+    font-size: 19px;
+    font-style: italic;
+    color: #1D294D;
+    z-index: 5;
+    pointer-events: none;
 }
