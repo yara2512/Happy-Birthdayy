@@ -47,40 +47,7 @@
     <p>Until your special day ♡</p>
 </div>
 
-<div class="heart-game">
 
-    <h2>Collect a little love</h2>
-
-    <p>Catch 10 hearts to collect a little surprise!</p>
-
-    <p>Hearts collected: <span id="heart-score">0</span>/10</p>
-
-<div id="heart-area"></div>
-
-<button id="reset-heart-game" style="display: none;">
-    Play again? because my love for you is endless
-</button>
-
-<div class="tic-tac-toe">
-
-    <h2>Tic Tac Toe</h2>
-    <p>play with me while u wait?</p>
-
-    <div class="game-options">
-        <button id="computer-mode">Play against me</button>
-        <button id="two-player-mode">Two players</button>
-    </div>
-
-    <div id="tic-tac-toe-board"></div>
-
-    <p id="game-message"></p>
-
-    <button id="restart-game">Play again</button>
-
-</div>
-
-</div>
-</div>
 
 
 <div class="birthday-opening">
@@ -163,6 +130,16 @@ i love youuu mwahh
 
 <p>I hope these two jars can show you how much I love you</p>
 
+<section class="games-invitation">
+
+    
+
+    <button id="enter-games">
+        Enter our games room
+    </button>
+
+</section>
+
 <div class="jars">
 
     <!-- FIRST JAR -->
@@ -215,6 +192,103 @@ i love youuu mwahh
 </footer>
 
 </div>
+
+
+<section class="games-room" id="games-room">
+
+    <h1>Game Room </h1>
+    <p>so we can play together</p>
+
+    <div class="games-grid">
+
+        <button class="game-card" id="open-heart-game">
+            <span class="game-number">01</span>
+            <h2>Collect a Little Love</h2>
+            <p>Catch the falling hearts ♡</p>
+            <span class="game-play">Play game →</span>
+        </button>
+
+        <button class="game-card" id="open-tic-game">
+            <span class="game-number">02</span>
+            <h2>Tic Tac Toe</h2>
+            <p>A little game for two</p>
+            <span class="game-play">Play game →</span>
+        </button>
+
+        <button class="game-card" id="open-memory-game">
+            <span class="game-number">03</span>
+            <h2>Memory Match</h2>
+            <p>Find all the matching pairs</p>
+            <span class="game-play">Play game →</span>
+        </button>
+
+        <button class="game-card" id="open-puzzle-game">
+            <span class="game-number">04</span>
+            <h2>Little Puzzle</h2>
+            <p>Put the pieces together</p>
+            <span class="game-play">Play game →</span>
+        </button>
+
+    </div>
+
+    <div id="heart-game" class="game-screen">
+        <h2>Collect a little love</h2>
+        <p>Catch 10 hearts to collect a little surprise!</p>
+        <p>Hearts collected: <span id="heart-score">0</span>/10</p>
+        <div id="heart-area"></div>
+        <button id="reset-heart-game" style="display:none;">
+            Play again? because my love for you is endless
+        </button>
+        <button class="game-back">Back to games ♡</button>
+    </div>
+
+    <div id="tic-game" class="game-screen">
+        <h2>Tic Tac Toe</h2>
+        <p>Play with me while u wait?</p>
+        <div class="game-options">
+            <button id="computer-mode">Play against me</button>
+            <button id="two-player-mode">Two players</button>
+        </div>
+        <div id="tic-tac-toe-board"></div>
+        <p id="game-message"></p>
+        <button id="restart-game">Play again</button>
+        <button class="game-back">Back to games ♡</button>
+    </div>
+
+    <div id="memory-game" class="game-screen">
+        <h2>Memory Match ♡</h2>
+        <p>Find all the matching pairs!</p>
+        <div id="memory-board"></div>
+        <p id="memory-message"></p>
+        <button class="game-back">Back to games ♡</button>
+    </div>
+
+    <div id="puzzle-game" class="game-screen">
+        <h2>A Little Puzzle ♡</h2>
+        <p>Put the pieces together to reveal your surprise!</p>
+        <div id="puzzle-game-container">
+
+    <div id="puzzle-preview">
+        <p>Here's the picture you're putting together ♡</p>
+        <img src="IMG_1625.jpg" alt="Our puzzle picture">
+    </div>
+
+   <div id="puzzle-board"></div>
+
+<h3>Put the pieces together ♡</h3>
+<div id="puzzle-pieces"></div>
+
+    <p id="puzzle-message"></p>
+
+</div>
+        <button class="game-back">Back to games ♡</button>
+    </div>
+
+    <button id="back-to-birthday">
+        Back to my birthday page ♡
+    </button>
+
+</section>
 
 
 <script src="script.js"></script>
