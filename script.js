@@ -173,15 +173,25 @@ jars.forEach((jar, jarIndex) => {
         .map((_, index) => index)
         .filter(index => !usedNotes.includes(index));
 
-    availableIndexes.forEach(index => {
+    // Shuffle the available notes randomly
+const shuffledIndexes = [...availableIndexes];
 
-        const note = document.createElement("div");
-        note.classList.add("folded-note");
-        note.dataset.noteIndex = index;
+for (let i = shuffledIndexes.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
 
-        notesContainer.appendChild(note);
-    });
+    [shuffledIndexes[i], shuffledIndexes[j]] =
+        [shuffledIndexes[j], shuffledIndexes[i]];
+}
 
+// Create the notes in random order
+shuffledIndexes.forEach(index => {
+
+    const note = document.createElement("div");
+    note.classList.add("folded-note");
+    note.dataset.noteIndex = index;
+
+    notesContainer.appendChild(note);
+});
 
     // Set the button's starting appearance
     button.disabled = false;
@@ -334,9 +344,8 @@ function unlockBirthday() {
     if (birthdayUnlocked) return;
 
     birthdayUnlocked = true;
-
-    // Hide the waiting screen
-    document.querySelector(".waiting-screen").style.display = "none";
+// Hide only the countdown
+document.querySelector(".countdown").style.display = "none";
 
     const birthdayOpening = document.querySelector(".birthday-opening");
     const birthdayContent = document.querySelector(".birthday-content");
@@ -673,3 +682,388 @@ setTimeout(() => {
         "Hmm, try our special date again ♡";
 }
 });
+
+const birthdayContent = document.querySelector(".birthday-content");
+const gamesRoom = document.getElementById("games-room");
+const enterGames = document.getElementById("enter-games");
+const backToBirthday = document.getElementById("back-to-birthday");
+
+console.log("Birthday content:", birthdayContent);
+console.log("Games room:", gamesRoom);
+console.log("Enter button:", enterGames);
+
+enterGames.addEventListener("click", function() {
+    birthdayContent.style.display = "none";
+    birthdayOpening.style.display = "none";
+    gamesRoom.style.display = "block";
+    window.scrollTo(0, 0);
+});
+backToBirthday.addEventListener("click", function() {
+    gamesRoom.style.display = "none";
+    birthdayContent.style.display = "block";
+    birthdayOpening.style.display = "flex";
+    window.scrollTo(0, 0);
+});
+
+// GAMES ROOM NAVIGATION
+
+const gameMenu = document.querySelector(".games-grid");
+const gameScreens = document.querySelectorAll(".game-screen");
+
+function showGame(gameId) {
+    gameMenu.style.display = "none";
+
+    gameScreens.forEach(screen => {
+        screen.style.display = "none";
+    });
+
+    document.getElementById(gameId).style.display = "block";
+}
+
+function showGameMenu() {
+    gameScreens.forEach(screen => {
+        screen.style.display = "none";
+    });
+
+    gameMenu.style.display = "grid";
+}
+
+// Open each game
+document.getElementById("open-heart-game").addEventListener("click", function() {
+    showGame("heart-game");
+});
+
+document.getElementById("open-tic-game").addEventListener("click", function() {
+    showGame("tic-game");
+});
+
+document.getElementById("open-memory-game").addEventListener("click", function() {
+    showGame("memory-game");
+});
+
+document.getElementById("open-puzzle-game").addEventListener("click", function() {
+    showGame("puzzle-game");
+});
+
+// Back to the games menu
+document.querySelectorAll(".game-back").forEach(button => {
+    button.addEventListener("click", showGameMenu);
+});
+
+// MEMORY MATCH GAME
+
+const memoryBoard = document.getElementById("memory-board");
+
+const memorySymbols = ["♡", "✧", "❀", "☆", "☾", "♧", "✿", "∞"];
+
+let memoryCards = [...memorySymbols, ...memorySymbols];
+
+memoryCards.sort(() => Math.random() - 0.5);
+
+let flippedCards = [];
+let matchedPairs = 0;
+let memoryLocked = false;
+
+function createMemoryGame() {
+    memoryBoard.innerHTML = "";
+
+    memoryCards.forEach((symbol, index) => {
+        const card = document.createElement("button");
+
+        card.classList.add("memory-card");
+        card.textContent = "?";
+
+        card.addEventListener("click", function() {
+            if (memoryLocked || card.classList.contains("matched") || flippedCards.includes(card)) {
+                return;
+            }
+
+            card.textContent = symbol;
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                memoryLocked = true;
+
+                if (flippedCards[0].textContent === flippedCards[1].textContent) {
+                    flippedCards.forEach(flippedCard => {
+                        flippedCard.classList.add("matched");
+                    });
+
+                    matchedPairs++;
+                    flippedCards = [];
+                    memoryLocked = false;
+
+                    if (matchedPairs === 8) {
+                        document.getElementById("memory-message").textContent =
+                            "You found them all! I love youuuu♡";
+                    }
+
+                } else {
+                    setTimeout(() => {
+                        flippedCards.forEach(flippedCard => {
+                            flippedCard.textContent = "?";
+                        });
+
+                        flippedCards = [];
+                        memoryLocked = false;
+                    }, 800);
+                }
+            }
+        });
+
+        memoryBoard.appendChild(card);
+    });
+}
+
+createMemoryGame();
+
+
+// REAL 50-PIECE JIGSAW PUZZLE
+
+const puzzleBoard = document.getElementById("puzzle-board");
+const puzzlePiecesArea = document.getElementById("puzzle-pieces");
+const puzzleMessage = document.getElementById("puzzle-message");
+
+const puzzleRows = 5;
+const puzzleCols = 10;
+const totalPieces = puzzleRows * puzzleCols;
+
+let placedPieces = 0;
+
+// Create matching random tabs for neighbouring pieces
+const horizontalTabs = Array.from(
+    { length: puzzleRows - 1 },
+    () => Array.from(
+        { length: puzzleCols },
+        () => Math.random() < 0.5 ? 1 : -1
+    )
+);
+
+const verticalTabs = Array.from(
+    { length: puzzleRows },
+    () => Array.from(
+        { length: puzzleCols - 1 },
+        () => Math.random() < 0.5 ? 1 : -1
+    )
+);
+
+// Draw one edge of a jigsaw piece
+function makeEdge(x1, y1, x2, y2, nx, ny, polarity) {
+    if (polarity === 0) {
+        return `L ${x2} ${y2}`;
+    }
+
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const bump = polarity * 15;
+
+    function point(t, offset = 0) {
+        return [
+            x1 + dx * t + nx * offset,
+            y1 + dy * t + ny * offset
+        ];
+    }
+
+    const p35 = point(0.35);
+    const p42 = point(0.42, bump * 0.55);
+    const p46 = point(0.46, bump * 0.55);
+    const p50 = point(0.50, bump);
+    const p57 = point(0.57, bump);
+    const p58 = point(0.58, bump * 0.55);
+    const p65 = point(0.65);
+
+    return `
+        L ${p35.join(" ")}
+        C ${point(0.35, bump * 0.55).join(" ")}
+          ${p42.join(" ")}
+          ${p42.join(" ")}
+        C ${p46.join(" ")}
+          ${p50.join(" ")}
+          ${p50.join(" ")}
+        C ${p57.join(" ")}
+          ${p58.join(" ")}
+          ${p58.join(" ")}
+        C ${point(0.65, bump * 0.55).join(" ")}
+          ${p65.join(" ")}
+          ${p65.join(" ")}
+        L ${x2} ${y2}
+    `;
+}
+
+// Create the shape of each piece
+function getPiecePath(row, col) {
+    const top = row === 0 ? 0 : -horizontalTabs[row - 1][col];
+    const right = col === puzzleCols - 1 ? 0 : verticalTabs[row][col];
+    const bottom = row === puzzleRows - 1 ? 0 : horizontalTabs[row][col];
+    const left = col === 0 ? 0 : -verticalTabs[row][col - 1];
+
+    return `
+        M 0 0
+        ${makeEdge(0, 0, 100, 0, 0, -1, top)}
+        ${makeEdge(100, 0, 100, 100, 1, 0, right)}
+        ${makeEdge(100, 100, 0, 100, 0, 1, bottom)}
+        ${makeEdge(0, 100, 0, 0, -1, 0, left)}
+        Z
+    `;
+}
+
+// Create an individual piece
+function createPiece(index) {
+    const row = Math.floor(index / puzzleCols);
+    const col = index % puzzleCols;
+
+    const holder = document.createElement("div");
+    holder.classList.add("puzzle-piece-holder");
+    holder.draggable = true;
+    holder.dataset.index = index;
+
+    const path = getPiecePath(row, col);
+    const clipId = `puzzle-clip-${index}`;
+
+    holder.innerHTML = `
+        <svg viewBox="-18 -18 136 136"
+             width="136%" height="136%"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+                <clipPath id="${clipId}">
+                    <path d="${path}"/>
+                </clipPath>
+            </defs>
+
+            <image
+                href="IMG_1625.jpg"
+                x="${-col * 100}"
+                y="${-row * 100}"
+                width="1000"
+                height="500"
+                preserveAspectRatio="none"
+                clip-path="url(#${clipId})"
+            />
+
+            <path
+                d="${path}"
+                fill="none"
+                stroke="#FFF6E9"
+                stroke-width="1.5"
+            />
+        </svg>
+    `;
+
+    holder.addEventListener("dragstart", event => {
+        event.dataTransfer.setData("text/plain", index);
+    });
+
+    return holder;
+}
+
+// Build the puzzle
+
+function createJigsaw() {
+    puzzleBoard.innerHTML = "";
+    puzzlePiecesArea.innerHTML = "";
+    puzzleMessage.textContent = "";
+    placedPieces = 0;
+
+    // Let pieces be dropped anywhere on the board
+    puzzleBoard.addEventListener("dragover", event => {
+        event.preventDefault();
+    });
+
+    puzzleBoard.addEventListener("drop", event => {
+        event.preventDefault();
+
+        const index = Number(
+            event.dataTransfer.getData("text/plain")
+        );
+
+        const piece = document.querySelector(
+            `.puzzle-piece-holder[data-index="${index}"]`
+        );
+
+        if (!piece || piece.dataset.locked === "true") return;
+
+        const rect = puzzleBoard.getBoundingClientRect();
+
+        const cellWidth = rect.width / puzzleCols;
+        const cellHeight = rect.height / puzzleRows;
+
+        const mouseX = event.clientX - rect.left;
+        const mouseY = event.clientY - rect.top;
+
+        const col = Math.floor(mouseX / cellWidth);
+        const row = Math.floor(mouseY / cellHeight);
+
+        const pieceWidth = cellWidth;
+        const pieceHeight = cellHeight;
+
+        // Keep misplaced pieces inside the board
+        const left = Math.max(
+            0,
+            Math.min(mouseX - pieceWidth / 2, rect.width - pieceWidth)
+        );
+
+        const top = Math.max(
+            0,
+            Math.min(mouseY - pieceHeight / 2, rect.height - pieceHeight)
+        );
+
+        piece.classList.add("on-board");
+        piece.style.left = left + "px";
+        piece.style.top = top + "px";
+        puzzleBoard.appendChild(piece);
+
+        // Check whether the piece is in its correct cell
+        if (row * puzzleCols + col === index) {
+            piece.style.left = (col * cellWidth) + "px";
+            piece.style.top = (row * cellHeight) + "px";
+
+            piece.dataset.locked = "true";
+            piece.draggable = false;
+            piece.classList.add("placed");
+
+            placedPieces++;
+
+            if (placedPieces === totalPieces) {
+                puzzleMessage.textContent =
+                    "YOU DID IT!! You put our picture back together ♡";
+            }
+        }
+    });
+
+    // Shuffle all 50 pieces
+    const shuffled = Array.from(
+        { length: totalPieces },
+        (_, i) => i
+    );
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    shuffled.forEach(index => {
+        puzzlePiecesArea.appendChild(createPiece(index));
+    });
+}
+
+createJigsaw();
+
+
+// AUTOMATIC PAGE SCROLL WHILE DRAGGING PUZZLE PIECES
+
+document.addEventListener("dragover", function(event) {
+    const edgeSize = 100;
+    const scrollSpeed = 15;
+
+    // Scroll upwards when the mouse reaches the top
+    if (event.clientY < edgeSize) {
+        window.scrollBy(0, -scrollSpeed);
+    }
+
+    // Scroll downwards when the mouse reaches the bottom
+    else if (window.innerHeight - event.clientY < edgeSize) {
+        window.scrollBy(0, scrollSpeed);
+    }
+});
+
